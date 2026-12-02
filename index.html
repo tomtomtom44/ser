@@ -437,6 +437,25 @@
     // =========================================================================
     const SERIES_DATA = [
       {
+        id: "tt1321261",
+        type: "series",
+        title: "Comeback",
+        year: "2008–2011",
+        rating: "8.8",
+        genre: "Komedie • Sitcom",
+        description: "Říkal si Tomi Paci a svět šoubyznysu a fanynky mu ležely u nohou. Teď na zašlou slávu jen vzpomíná a se svým svérázným bratrem Ozzákem vychovává sedmnáctiletou dceru Ivu, zatímco provozuje malý obchod s hudbou U Dvou Akordů.",
+        poster: "https://image.tmdb.org/t/p/w500/hvmnwbWIOc25GXsjh6AGVZXfiiX.jpg",
+        fallbackPoster: "",
+        seasons: [
+          {
+            seasonNumber: 1,
+            episodes: [
+              { title: "Křeslo", url: "https://drive.google.com/file/d/1sJHrWSVUlPKVlDkEPYuVXGYIzXne-gBK/preview" }
+            ]
+          }
+        ]
+      },
+      {
         id: "tt18224594",
         type: "series",
         title: "Blade Runner 2099",
@@ -824,8 +843,12 @@
       grid.innerHTML = "";
       focusableElements = [navBackBtn];
 
-      season.episodes.forEach((epTitle, index) => {
+      season.episodes.forEach((epItem, index) => {
         const epNum = index + 1;
+        const isObj = typeof epItem === "object" && epItem !== null;
+        const epTitle = isObj ? epItem.title : epItem;
+        const customUrl = isObj ? epItem.url : null;
+
         const btn = document.createElement("button");
         btn.className = "item-btn";
         btn.innerHTML = `
@@ -837,7 +860,11 @@
         `;
         btn.onclick = () => {
           lastItemIndex = index;
-          openTvPlayer(series.id, season.seasonNumber, epNum);
+          if (customUrl) {
+            openCustomPlayer(customUrl);
+          } else {
+            openTvPlayer(series.id, season.seasonNumber, epNum);
+          }
         };
         grid.appendChild(btn);
         focusableElements.push(btn);
@@ -866,6 +893,12 @@
 
     function openTvPlayer(imdbId, seasonNum, episodeNum) {
       frame.src = `https://embedmaster.link/tv/${imdbId}/${seasonNum}/${episodeNum}${PLAYER_PARAMS}`;
+      overlay.style.display = "block";
+      showCloseHintTemporarily();
+    }
+
+    function openCustomPlayer(url) {
+      frame.src = url;
       overlay.style.display = "block";
       showCloseHintTemporarily();
     }
