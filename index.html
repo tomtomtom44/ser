@@ -437,54 +437,6 @@
     // =========================================================================
     const SERIES_DATA = [
       {
-        id: "tt1274795",
-        type: "series",
-        title: "Comeback",
-        year: "2008–2011",
-        rating: "8.8",
-        genre: "Komedie • Sitcom",
-        description: "Český sitcom o bývalém popovém zpěvákovi Tomáši Pacovském alias Tomi Pacim, který provozuje malý obchod s hudbou U Dvou Akordů, a jeho svérázném bratrovi Ozzákovi, milovníkovi piva a heavy metalu.",
-        poster: "https://image.tmdb.org/t/p/w500/5U2tePkAdZyhPOJD29sNVmY0NiH.jpg",
-        fallbackPoster: "",
-        seasons: [
-          {
-            seasonNumber: 1,
-            episodes: [
-              { title: "Křeslo", url: "http://nahnoji.cz/embed?id=19252" },
-              { title: "Gott ex machina", url: "http://nahnoji.cz/embed?id=19253" },
-              { title: "Souboj Titánů", url: "http://nahnoji.cz/embed?id=19254" },
-              { title: "Pomáhat a chránit", url: "http://nahnoji.cz/embed?id=19257" },
-              { title: "Pravidla rodinného provozu", url: "http://nahnoji.cz/embed?id=19258" },
-              { title: "Je jaro", url: "http://nahnoji.cz/embed?id=19259" },
-              { title: "Lupiči", url: "http://nahnoji.cz/embed?id=19260" },
-              { title: "Zdravý a nemocný", url: "http://nahnoji.cz/embed?id=19261" },
-              { title: "Modelka", url: "http://nahnoji.cz/embed?id=19262" },
-              { title: "Lexa a porno", url: "http://nahnoji.cz/embed?id=19266" },
-              { title: "Giganti", url: "http://nahnoji.cz/embed?id=19267" },
-              { title: "Zlatá rybka", url: "http://nahnoji.cz/embed?id=19268" },
-              { title: "Sliby chyby", url: "http://nahnoji.cz/embed?id=19269" },
-              { title: "Simonina volba", url: "http://nahnoji.cz/embed?id=19270" },
-              { title: "Taneční", url: "http://nahnoji.cz/embed?id=19271" },
-              { title: "Heavy Christmas", url: "http://nahnoji.cz/embed?id=19272" },
-              { title: "Jmenuje se Dagmar", url: "http://nahnoji.cz/embed?id=19273" },
-              { title: "CzechSteh", url: "http://nahnoji.cz/embed?id=19274" },
-              { title: "Mrtvý muž", url: "http://nahnoji.cz/embed?id=19275" },
-              { title: "Berňák", url: "http://nahnoji.cz/embed?id=19276" },
-              { title: "Scrabble trable", url: "http://nahnoji.cz/embed?id=19277" },
-              { title: "Koprovka", url: "http://nahnoji.cz/embed?id=19278" },
-              { title: "Narozzeniny", url: "http://nahnoji.cz/embed?id=19279" },
-              { title: "Rozzvod", url: "http://nahnoji.cz/embed?id=19280" },
-              { title: "Prohozz", url: "http://nahnoji.cz/embed?id=19281" },
-              { title: "Těžká hodina", url: "http://nahnoji.cz/embed?id=19701" },
-              { title: "Pan Prase odchází", url: null },
-              { title: "Absťák", url: null },
-              { title: "Krev, pop a slzy", url: "http://nahnoji.cz/embed?id=19702" },
-              { title: "Boží mlýny", url: "http://nahnoji.cz/embed?id=19703" }
-            ]
-          }
-        ]
-      },
-      {
         id: "tt18224594",
         type: "series",
         title: "Blade Runner 2099",
@@ -872,36 +824,20 @@
       grid.innerHTML = "";
       focusableElements = [navBackBtn];
 
-      season.episodes.forEach((epItem, index) => {
+      season.episodes.forEach((epTitle, index) => {
         const epNum = index + 1;
-        const isObj = typeof epItem === "object" && epItem !== null;
-        const epTitle = isObj ? epItem.title : epItem;
-        const hasCustomUrl = isObj && Object.prototype.hasOwnProperty.call(epItem, "url");
-        const isUnavailable = hasCustomUrl && !epItem.url;
-
         const btn = document.createElement("button");
         btn.className = "item-btn";
-        if (isUnavailable) {
-          btn.style.opacity = "0.45";
-        }
         btn.innerHTML = `
           <div class="item-left">
             <span class="ep-badge">E${epNum.toString().padStart(2, '0')}</span>
-            <div>
-              <span>${epTitle}</span>
-              ${isUnavailable ? '<span class="card-meta">Nedostupné na zdroji</span>' : ""}
-            </div>
+            <span>${epTitle}</span>
           </div>
-          <div class="play-icon">${isUnavailable ? "—" : "▶"}</div>
+          <div class="play-icon">▶</div>
         `;
         btn.onclick = () => {
-          if (isUnavailable) return;
           lastItemIndex = index;
-          if (hasCustomUrl) {
-            openCustomPlayer(epItem.url);
-          } else {
-            openTvPlayer(series.id, season.seasonNumber, epNum);
-          }
+          openTvPlayer(series.id, season.seasonNumber, epNum);
         };
         grid.appendChild(btn);
         focusableElements.push(btn);
@@ -930,12 +866,6 @@
 
     function openTvPlayer(imdbId, seasonNum, episodeNum) {
       frame.src = `https://embedmaster.link/tv/${imdbId}/${seasonNum}/${episodeNum}${PLAYER_PARAMS}`;
-      overlay.style.display = "block";
-      showCloseHintTemporarily();
-    }
-
-    function openCustomPlayer(url) {
-      frame.src = url;
       overlay.style.display = "block";
       showCloseHintTemporarily();
     }
